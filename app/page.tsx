@@ -427,7 +427,8 @@ export default function FigmaGuide() {
   const [activeTab, setActiveTab] = useState("checklist");
   const [activePrinciple, setActivePrinciple] = useState(0);
 
-  const toggle = (id) => setChecked((prev) => ({ ...prev, [id]: !prev[id] }));
+  const toggle = (id: string) =>
+    setChecked((prev: any) => ({ ...prev, [id]: !prev[id] }));
 
   const totalItems = sections.flatMap((s) => s.items).length;
   const doneItems = Object.values(checked).filter(Boolean).length;
@@ -770,8 +771,10 @@ export default function FigmaGuide() {
         {/* CHECKLIST */}
         {activeTab === "checklist" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {sections.map((section) => {
-              const done = section.items.filter((i) => checked[i.id]).length;
+            {sections.map((section: any) => {
+              const done = section.items.filter(
+                (i: any) => checked[i.id as keyof typeof checked],
+              ).length;
               const allDone = done === section.items.length;
               return (
                 <div
@@ -823,7 +826,7 @@ export default function FigmaGuide() {
                       {done}/{section.items.length}
                     </span>
                   </div>
-                  {section.items.map((item) => (
+                  {section.items.map((item: any) => (
                     <div
                       key={item.id}
                       onClick={() => toggle(item.id)}
@@ -847,10 +850,10 @@ export default function FigmaGuide() {
                           width: 16,
                           height: 16,
                           borderRadius: 4,
-                          border: checked[item.id]
+                          border: checked[item.id as keyof typeof checked]
                             ? "none"
                             : "2px solid #3f3f46",
-                          background: checked[item.id]
+                          background: checked[item.id as keyof typeof checked]
                             ? section.color
                             : "transparent",
                           display: "flex",
@@ -861,7 +864,7 @@ export default function FigmaGuide() {
                           transition: "all 0.15s",
                         }}
                       >
-                        {checked[item.id] && (
+                        {checked[item.id as keyof typeof checked] && (
                           <svg
                             width="9"
                             height="7"
@@ -881,9 +884,13 @@ export default function FigmaGuide() {
                       <span
                         style={{
                           fontSize: 13,
-                          color: checked[item.id] ? "#52525b" : "#d4d4d8",
+                          color: checked[item.id as keyof typeof checked]
+                            ? "#52525b"
+                            : "#d4d4d8",
                           lineHeight: 1.5,
-                          textDecoration: checked[item.id]
+                          textDecoration: checked[
+                            item.id as keyof typeof checked
+                          ]
                             ? "line-through"
                             : "none",
                           transition: "all 0.15s",
